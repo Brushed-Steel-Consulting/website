@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Welcome — Grounded Answers</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root { --citrus:#AB4BFF; --citrus-soft:#F3E8FF; --ink:#1A1A1A; --ink-light:#6B6B6B; --rule:#EBEBEB; }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Outfit', sans-serif; background: #fff; color: var(--ink);
+      min-height: 100vh; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; padding: 40px 24px; text-align: center;
+    }
+    .icon {
+      width: 72px; height: 72px; border-radius: 50%;
+      background: var(--citrus-soft); display: grid; place-items: center; margin: 0 auto 28px;
+      animation: pop 0.4s cubic-bezier(0.34,1.56,0.64,1) both;
+    }
+    @keyframes pop { from { transform: scale(0); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+    h1 { font-size: 2rem; letter-spacing: -0.03em; margin-bottom: 12px; animation: fadeUp 0.6s ease 0.2s both; }
+    p  { font-size: 1rem; font-weight: 300; color: var(--ink-light); max-width: 400px; line-height: 1.7; animation: fadeUp 0.6s ease 0.35s both; }
+    .steps {
+      margin: 40px auto 0; max-width: 380px; text-align: left;
+      border: 1px solid var(--rule); border-radius: 12px; padding: 24px 28px;
+      animation: fadeUp 0.6s ease 0.5s both;
+    }
+    .steps h3 { font-size: 0.8rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--citrus); margin-bottom: 16px; }
+    .step { display: flex; gap: 12px; margin-bottom: 14px; }
+    .step:last-child { margin-bottom: 0; }
+    .step-num {
+      width: 22px; height: 22px; border-radius: 50%;
+      background: var(--citrus-soft); color: #6B21A8;
+      font-size: 0.72rem; font-weight: 600; flex-shrink: 0;
+      display: grid; place-items: center;
+    }
+    .step-text { font-size: 0.88rem; line-height: 1.5; color: var(--ink-light); padding-top: 2px; }
+    .back { display: inline-block; margin-top: 36px; font-size: 0.85rem; color: var(--citrus); text-decoration: none; animation: fadeUp 0.6s ease 0.65s both; }
+    .back:hover { text-decoration: underline; }
+    @keyframes fadeUp { from { opacity:0; transform:translateY(12px); } to { opacity:1; transform:translateY(0); } }
+  </style>
+</head>
+<body>
+
+  <div class="icon">
+    <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+      <path d="M6 16l7 7 13-14" stroke="#9333EA" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </div>
+
+  <h1 id="heading">You're all set!</h1>
+  <p id="sub">Your subscription is confirmed. We're crawling your website now — your widget will be ready shortly.</p>
+
+  <div class="steps">
+    <h3>What happens next</h3>
+    <div class="step">
+      <span class="step-num">1</span>
+      <span class="step-text">We crawl and index your website (usually takes a few minutes).</span>
+    </div>
+    <div class="step">
+      <span class="step-num">2</span>
+      <span class="step-text">You'll receive an embed snippet to add to your site.</span>
+    </div>
+    <div class="step">
+      <span class="step-num">3</span>
+      <span class="step-text">Visitors can start asking questions — grounded in your content.</span>
+    </div>
+  </div>
+
+  <a href="/" class="back">← Back to home</a>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('existing') === '1') {
+      document.getElementById('heading').textContent = 'Welcome back!';
+      document.getElementById('sub').textContent = 'You already have an active subscription. Your widget is ready to use.';
+    }
+  </script>
+
+</body>
+</html>
